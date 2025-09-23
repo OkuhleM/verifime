@@ -1,0 +1,30 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "digital vault",
+  "keywords": [
+    "nodejs",
+    "postgres"
+  ],
+  "homepage": "https://github.com/OkuhleM/verifime#readme",
+  "bugs": {
+    "url": "https://github.com/OkuhleM/verifime/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OkuhleM/verifime.git"
+  },
+  "license": "MIT",
+  "author": "Lindokuhle Mazibuko",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "path": "^0.12.7",
+    "pg-pool": "^3.10.1"
+  }
+}
