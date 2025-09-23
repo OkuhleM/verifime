@@ -1,15 +1,15 @@
-import pg from 'pg';
+const pg = require('pg')
 const { Pool } = pg;
 const path = require('path')
-// require('dotenv').config({ path: path.resolve(__dirname, '../.env') })
 require('dotenv').config({path: path.resolve(__dirname, '../.env')})
-console.log('process.env.USER', process.env.USER)
+
+console.log('process.env.PGUSER: ', process.env.USERNAME, process.env.DATABASE,process.env.HOST)
 const poolConnection = new Pool({
-  user: 'your_username',
-  host: 'localhost',
-  database: 'your_database',
-  password: 'your_password',
-  port: 5432,
+  user: process.env.PGUSER,
+  host: process.env.HOST,
+  database: process.env.DATABASE,
+  password: process.env.PASSWORD,
+  port: process.env.PORT,
   max: 10,        // max clients in pool
   idleTimeoutMillis: 30000, // close idle clients after 30s
 });
@@ -22,4 +22,6 @@ poolConnection.query('SELECT NOW()', (err, res) => {
   }
 });
 
-export default poolConnection;
+module.exports = {
+    poolConnection
+  }
